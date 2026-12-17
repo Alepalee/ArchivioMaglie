@@ -108,6 +108,7 @@
       const elementi = visibili.map((m, i) => h('div', { class: 'slot', role: 'listitem' },
         figurina(m, {
           modifica: admin,
+          conPrezzo: false,
           onclick: () => (admin ? apriEditor(m) : apriDettaglio(visibili, i)),
         })));
 

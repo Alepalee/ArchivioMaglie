@@ -53,8 +53,11 @@
     const parteMorbida = Math.max(0.5, raggio * ARROTONDAMENTO);
     const espansione = Math.max(0, raggio - parteMorbida);
     const sigma = parteMorbida / 1.645;
-    const pendenza = sigma / 0.103 / 0.5; // transizione di ~0.5px: liscia ma netta
     const soglia = 0.05;
+    // transizione di ~0.5px: liscia ma netta. La pendenza minima 1/soglia garantisce
+    // che dove alpha = 0 l'uscita resti 0 (intercetta ≤ -0.5): sui testi piccoli
+    // altrimenti l'intera area del filtro diventerebbe un rettangolo grigio.
+    const pendenza = Math.max(sigma / 0.103 / 0.5, 1 / soglia);
     const f = nodo('filter', {
       id, x: '-0.15', y: '-0.4', width: '1.3', height: '1.8', 'color-interpolation-filters': 'sRGB',
     });

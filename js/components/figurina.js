@@ -27,13 +27,13 @@
 
   /**
    * @param m      maglia
-   * @param opts   { tag: 'button'|'div', onclick, modifica: bool }
+   * @param opts   { tag: 'button'|'div', onclick, modifica: bool, conPrezzo: bool }
    */
-  function figurina(m, { tag = 'button', onclick, modifica = false } = {}) {
+  function figurina(m, { tag = 'button', onclick, modifica = false, conPrezzo = true } = {}) {
     const img = m.immagine ? h('img', { class: 'fig-foto', src: store.risolvi(m.immagine), alt: '', draggable: 'false', loading: 'lazy' }) : null;
     if (img) trasformaImmagine(img, m);
     const etichetta = [m.tipo, stagione(m.stagione)].filter(Boolean).join(' | ');
-    const prezzo = m.costo !== null && m.costo !== undefined && m.mostra_prezzo ? h('span', { class: 'fig-prezzo', 'aria-hidden': 'true' }, euro(m.costo)) : null;
+    const prezzo = conPrezzo && m.costo !== null && m.costo !== undefined && m.mostra_prezzo ? h('span', { class: 'fig-prezzo', 'aria-hidden': 'true' }, euro(m.costo)) : null;
 
     const el = h(tag, {
       class: `figurina${modifica ? ' figurina-modifica' : ''}`,
