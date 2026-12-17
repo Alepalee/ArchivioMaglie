@@ -58,7 +58,7 @@
       const salvaSp = st.sponsor;
       st.squadre = [squadra, ...salvaSq.filter((s) => s.nome.toLowerCase() !== (squadra.nome || '').toLowerCase())].filter((s) => s.nome);
       st.sponsor = [sponsor, ...salvaSp.filter((s) => s.nome.toLowerCase() !== (sponsor.nome || '').toLowerCase())].filter((s) => s.nome);
-      anteprima.replaceChildren(figurina({ ...m, squadra: m.squadra || 'Squadra', tipo: m.tipo || 'Tipo', stagione: m.stagione || 'Stagione' }, { tag: 'div' }));
+      anteprima.replaceChildren(figurina({ ...m, squadra: m.squadra || 'Squadra', tipo: m.tipo || 'Tipo', stagione: m.stagione || 'Stagione' }, { tag: 'div', conPrezzo: false }));
       st.squadre = salvaSq;
       st.sponsor = salvaSp;
       aggiornaControlliImmagine();
