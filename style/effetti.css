@@ -1,0 +1,103 @@
+/* =========================================================
+   Effetti materici e interazioni
+   Ombre che si "sollevano" al passaggio del cursore: cambia solo
+   l'ombra, l'elemento non si sposta e il layout non cambia.
+   ========================================================= */
+
+/* ---------- ombre: stato di partenza (offset zero, per animare la comparsa) ---------- */
+.nav-voce,
+.bottone,
+.mancante-piu { box-shadow: 0 0 0 var(--inchiostro); }
+.nav-voce.attiva { box-shadow: var(--ombra); }
+
+/* ---------- hover solo dove esiste un vero cursore (niente effetti "appiccicati" sul touch) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .figurina,
+  .nav-voce,
+  .bottone,
+  .mancante-piu,
+  .riquadro,
+  .galleria-miniatura {
+    transition: box-shadow 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  /* figurina: sfondo giallo immediato, ombra che si allunga */
+  button.figurina:hover {
+    background-color: var(--giallo);
+    box-shadow: -4.9cqw 4.9cqw 0 var(--inchiostro);
+  }
+
+  .nav-voce:hover {
+    background-color: var(--giallo);
+    box-shadow: var(--ombra-su);
+  }
+
+  .bottone:hover:not(:disabled) {
+    background-color: var(--giallo);
+    box-shadow: -8px 8px 0 var(--inchiostro);
+  }
+  .bottone-pericolo:hover:not(:disabled) { background-color: var(--rosso); color: var(--bianco); }
+  .barra-cms .bottone:hover:not(:disabled) { box-shadow: -6px 6px 0 var(--bianco); }
+
+  .mancante-piu:hover { box-shadow: -2cqw 2cqw 0 var(--inchiostro); }
+
+  .riquadro:hover { box-shadow: var(--ombra-su); }
+
+  .galleria-miniatura:hover { box-shadow: -6px 6px 0 var(--inchiostro); }
+}
+
+/* ---------- retino di stampa sulle foto ----------
+   Due griglie di puntini sfalsate (retino a 45°) sopra la foto, in modalità
+   multiply: i puntini si vedono sulle zone chiare e spariscono su quelle scure,
+   come nella stampa tipografica delle figurine. Il file della foto non cambia. */
+.fig-cornice::after,
+.galleria-miniatura::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(circle, rgba(22, 22, 22, 0.15) 0.7px, transparent 1.2px),
+    radial-gradient(circle, rgba(22, 22, 22, 0.15) 0.7px, transparent 1.2px);
+  background-size: 4px 4px, 4px 4px;
+  background-position: 0 0, 2px 2px;
+  mix-blend-mode: multiply;
+}
+.fig-cornice::after { inset: 0; }
+/* il retino resta dentro la foto: non copre logo, stemma ed etichetta */
+.fig-cornice { isolation: isolate; z-index: 0; }
+/* nella miniatura il retino copre solo la foto, non la didascalia */
+.galleria-miniatura::after { top: 0; left: 0; right: 0; aspect-ratio: 4 / 5; }
+
+/* ---------- figurine che si attaccano all'album (solo al primo caricamento) ----------
+   La figurina arriva sollevata e leggermente storta (ombra lunga),
+   viene premuta sulla pagina (ombra quasi nulla) e si assesta. */
+.figurina.da-attaccare { opacity: 0; }
+.figurina.attacca {
+  animation: attacca-figurina 0.62s cubic-bezier(0.3, 0.7, 0.4, 1) backwards;
+}
+@keyframes attacca-figurina {
+  0% {
+    opacity: 0;
+    transform: translate(5%, -9%) rotate(-7deg) scale(1.1);
+    box-shadow: -11cqw 13cqw 0 var(--inchiostro);
+  }
+  30% { opacity: 1; }
+  62% {
+    transform: translate(0, 0) rotate(0.6deg) scale(0.975);
+    box-shadow: -0.8cqw 0.8cqw 0 var(--inchiostro);
+  }
+  82% {
+    transform: rotate(-0.2deg) scale(1.006);
+    box-shadow: -3.8cqw 3.8cqw 0 var(--inchiostro);
+  }
+  100% {
+    transform: none;
+    box-shadow: -3.4cqw 3.4cqw 0 var(--inchiostro);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figurina.da-attaccare { opacity: 1; }
+  * { transition: none !important; }
+}

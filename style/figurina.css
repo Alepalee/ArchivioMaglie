@@ -1,0 +1,194 @@
+/* =========================================================
+   Figurina — tutte le misure sono proporzionali alla larghezza
+   dello slot (unità cqw), così le proporzioni restano identiche
+   su ogni schermo.
+   ========================================================= */
+
+.slot { container-type: inline-size; min-width: 0; }
+
+/* spessore delle linee interne della figurina */
+:root { --fig-linea: max(2px, 1cqw); }
+
+.figurina {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 340 / 452;
+  margin: 0;
+  padding: 5.6cqw 5.6cqw 0;
+  border: max(4px, 2.3cqw) solid var(--inchiostro);
+  background: var(--bianco);
+  box-shadow: -3.4cqw 3.4cqw 0 var(--inchiostro);
+  color: var(--inchiostro);
+  text-align: center;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+div.figurina { cursor: default; }
+
+/* Hover: solo lo sfondo passa al giallo, nessun altro effetto */
+/* (hover in effetti.css, solo su dispositivi con cursore) */
+button.figurina:focus-visible { background-color: var(--giallo); }
+button.figurina:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 4px; }
+
+/* pannello con la foto */
+.fig-pannello {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  border: var(--fig-linea) solid var(--inchiostro);
+  background: var(--bianco);
+}
+.fig-cornice {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bianco);
+}
+.fig-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  transform-origin: 50% 50%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* casella logo sponsor (in alto a destra) */
+.fig-logo {
+  position: absolute;
+  top: calc(var(--fig-linea) * -1);
+  right: calc(var(--fig-linea) * -1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19cqw;
+  height: 19cqw;
+  padding: 3cqw;
+  border: var(--fig-linea) solid var(--inchiostro);
+  background: var(--bianco);
+}
+.fig-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+/* fascia inferiore: stemma/sigla + etichetta gialla */
+.fig-fondo {
+  position: absolute;
+  left: calc(var(--fig-linea) * -1);
+  right: calc(var(--fig-linea) * -1);
+  bottom: calc(var(--fig-linea) * -1);
+  display: flex;
+  align-items: flex-end;
+}
+.fig-stemma {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 20cqw;
+  height: 21cqw;
+  padding: 3.2cqw 3cqw 3cqw;
+  border: var(--fig-linea) solid var(--inchiostro);
+  background: var(--bianco);
+}
+.fig-stemma img { width: 100%; height: 100%; object-fit: contain; }
+.fig-sigla {
+  font-family: var(--font-largo);
+  font-weight: 700;
+  font-size: 4.1cqw;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.fig-logo .fig-sigla { font-size: 4.4cqw; }
+.fig-etichetta {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 9.4cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: calc(var(--fig-linea) * -1);
+  padding: 0 2cqw;
+  border: var(--fig-linea) solid var(--inchiostro);
+  background: var(--giallo);
+  font-family: var(--font-largo);
+  font-weight: 700;
+  font-size: 4.3cqw;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* nome della squadra */
+.fig-nome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 15.5cqw;
+  font-family: var(--font-largo);
+  font-weight: 700;
+  font-size: 4.25cqw;
+  letter-spacing: 0.07em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+/* prezzo: cartellino Populista sull'angolo */
+.fig-prezzo {
+  position: absolute;
+  top: -1cqw;
+  right: -5.5cqw;
+  transform: translateY(-50%) rotate(-3deg);
+  font-family: var(--font-storto);
+  font-size: 13.5cqw;
+  line-height: 1;
+  color: var(--giallo);
+  --contorno: 0.085em;
+  --ombra-testo: 0.1em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ---------- figurina mancante ---------- */
+.figurina-mancante {
+  align-items: center;
+  justify-content: center;
+  gap: 4.5cqw;
+  padding: 5.6cqw;
+  background: transparent;
+  cursor: default;
+}
+.mancante-etichetta {
+  width: 100%;
+  padding: 2.4cqw 2cqw;
+  border: var(--fig-linea) solid var(--inchiostro);
+  background: var(--giallo);
+  font-family: var(--font-largo);
+  font-weight: 700;
+  font-size: 4.3cqw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.mancante-piu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12cqw;
+  height: 12cqw;
+  padding: 0;
+  border: var(--fig-linea) solid var(--inchiostro);
+  background: var(--giallo);
+  font-family: var(--font-largo);
+  font-weight: 700;
+  font-size: 6cqw;
+  line-height: 1;
+  cursor: pointer;
+}
