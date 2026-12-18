@@ -21,8 +21,9 @@
 :root {
   --giallo: #eef70e;
   --inchiostro: #161616;
-  --carta: #f9f5eb;
-  --bianco: #ffffff;
+  --carta: hsl(313, 47%, 93%);
+  /* niente bianco puro: tutto ciò che era bianco prende il colore della carta del magazine */
+  --bianco: var(--carta);
   --rosso: #d7261e;
 
   /* Akzidenz-Grotesk Next (Adobe Fonts): etichette e testi */
@@ -94,7 +95,6 @@ main { outline: none; }
 .scritta-populista,
 .titolo,
 .nav-voce span,
-.fig-prezzo,
 .tessera-valore {
   --contorno: 0.075em;
   --ombra-testo: 0.085em;
@@ -203,7 +203,8 @@ main { outline: none; }
   -webkit-appearance: none;
   appearance: none;
 }
-select.campo-input {
+select.campo-input,
+.selezione-bottone.campo-input {
   padding-right: 34px;
   background-image: linear-gradient(45deg, transparent 50%, var(--inchiostro) 50%), linear-gradient(135deg, var(--inchiostro) 50%, transparent 50%);
   background-position: calc(100% - 17px) 50%, calc(100% - 11px) 50%;
@@ -211,19 +212,84 @@ select.campo-input {
   background-repeat: no-repeat;
 }
 textarea.campo-input { resize: vertical; min-height: 84px; }
+
+/* ---------- menu di selezione (js/components/selezione.js) ----------
+   Il <select> nativo resta nascosto; al suo posto un bottone e un elenco nello stile del sito. */
+.selezione-nativa { display: none !important; }
+.selezione-bottone {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.selezione-bottone.campo-input { font-size: 15px; }
+.selezione-testo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.selezione-bottone:disabled { opacity: 0.4; cursor: not-allowed; }
+.selezione-bottone[aria-expanded="true"].campo-input { background-color: #fdffd6; box-shadow: var(--ombra-piccola); }
+
+.selezione-elenco {
+  position: fixed;
+  z-index: 900;
+  max-width: calc(100vw - 16px);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: var(--bordo-fine) solid var(--inchiostro);
+  background: var(--bianco);
+  box-shadow: var(--ombra-piccola);
+  outline: none;
+  animation: selezione-apri 0.14s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes selezione-apri {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+.selezione-voce {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 14px;
+  font-family: var(--font-largo);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+.selezione-voce + .selezione-voce { border-top: 1px solid rgba(22, 22, 22, 0.18); }
+/* voce scelta: quadratino nero a sinistra; voce sotto il cursore o la tastiera: gialla */
+.selezione-voce::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--inchiostro);
+}
+.selezione-voce[aria-selected="true"]::before { background: var(--inchiostro); }
+.selezione-voce.attiva { background: var(--giallo); }
+.selezione-voce[aria-disabled="true"] { opacity: 0.4; cursor: default; }
 .campo-input:focus { outline: none; background-color: #fdffd6; box-shadow: var(--ombra-piccola); }
 
 /* ---------- barra dell'album: ricerca e filtri ---------- */
 .barra-album {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  /* bottoni alti quanto la barra di ricerca */
+  align-items: stretch;
   gap: 12px;
   margin: clamp(28px, 4vw, 56px) 0 0;
   margin-left: calc(var(--ombra-x) * -1);
 }
 .barra-cerca { flex: 1 1 260px; max-width: 460px; }
+.barra-cerca .campo-input { height: 100%; }
 .barra-contatore {
+  align-self: center;
   margin-left: auto;
   font-family: var(--font-largo);
   font-weight: 700;
@@ -231,6 +297,45 @@ textarea.campo-input { resize: vertical; min-height: 84px; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+/* ordinamento: etichetta nera + menu, con l'aspetto di un bottone */
+.barra-ordina {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 42px;
+  border: var(--bordo-fine) solid var(--inchiostro);
+  background: var(--bianco);
+  font-family: var(--font-largo);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.barra-ordina-etichetta {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: var(--inchiostro);
+  color: var(--bianco);
+}
+.barra-ordina-scelta {
+  padding: 0 34px 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--inchiostro) 50%), linear-gradient(135deg, var(--inchiostro) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 11px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.barra-ordina-scelta:focus { outline: none; }
+.barra-ordina:focus-within { box-shadow: var(--ombra-piccola); }
+
 .filtri-pannello {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -332,7 +437,7 @@ textarea.campo-input { resize: vertical; min-height: 84px; }
   .dettaglio:has(.galleria) { --riserva: 420px; }
   .dettaglio-testa { margin-bottom: clamp(10px, 2vh, 24px); }
   .dettaglio-corpo { align-items: center; }
-  .dettaglio-figurina { width: min(100%, calc((100dvh - var(--riserva)) * 340 / 452 + 24px)); margin: 0 auto; }
+  .dettaglio-figurina { width: min(100%, calc((100dvh - var(--riserva)) * 100 / 130.45 + 24px)); margin: 0 auto; }
   .dettaglio .galleria-miniature { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 10px; }
 }
 .dettaglio-numero {
@@ -403,7 +508,8 @@ textarea.campo-input { resize: vertical; min-height: 84px; }
 
 @media (max-width: 760px) {
   .titolo { letter-spacing: 0.02em; }
-  .barra-contatore { width: 100%; margin-left: 0; }
+  .barra-contatore { width: 100%; margin-left: 0; order: 1; }
+  .barra-ordina { margin-left: auto; }
 }
 @media (max-width: 500px) {
   .nav { gap: 14px; }
@@ -458,7 +564,7 @@ textarea.campo-input { resize: vertical; min-height: 84px; }
   white-space: nowrap;
 }
 /* la foto principale si distingue con l'etichetta gialla */
-.galleria-principale .galleria-didascalia { background-color: var(--giallo); }
+.galleria-principale .galleria-didascalia { background: var(--giallo); }
 
 /* ---------- visore ingrandito ---------- */
 .visore {

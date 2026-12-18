@@ -20,20 +20,50 @@
   .galleria-miniatura {
     transition: box-shadow 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
   }
+  /* figurina che ruota su un perno in basso, ombra che resta "a terra".
+     L'ombra ferma è disegnata dallo slot (::before) e non ruota con la carta:
+     a riposo la carta usa la sua box-shadow; all'hover la scambia, senza salti,
+     con quella dello slot, che poi scivola a sinistra. Al rientro lo scambio
+     inverso avviene solo a fine animazione. */
+  .slot { position: relative; }
+  .slot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--inchiostro);
+    transform: translate(-3.4cqw, 3.4cqw) rotate(0deg);
+    transform-origin: 50% 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1), opacity 0s 0.25s;
+  }
+  .slot:has(> button.figurina:hover)::before {
+    opacity: 1;
+    /* ruota quanto la carta, ma in senso opposto, sullo stesso perno in basso */
+    transform: translate(-6.6cqw, 4.2cqw) rotate(-0.8deg);
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1), opacity 0s;
+  }
+  button.figurina {
+    transform-origin: 50% 100%;
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0s 0.25s;
+  }
 
-  /* figurina: sfondo giallo immediato, ombra che si allunga */
+  /* figurina: sfondo giallo immediato, la cima si sposta a destra (perno in basso),
+     l'ombra (dello slot, vedi sopra) scivola a sinistra */
   button.figurina:hover {
-    background-color: var(--giallo);
-    box-shadow: -4.9cqw 4.9cqw 0 var(--inchiostro);
+    background: var(--giallo);
+    transform: rotate(0.8deg);
+    box-shadow: 0 0 0 transparent;
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1), box-shadow 0s;
   }
 
   .nav-voce:hover {
-    background-color: var(--giallo);
+    background: var(--giallo);
     box-shadow: var(--ombra-su);
   }
 
   .bottone:hover:not(:disabled) {
-    background-color: var(--giallo);
+    background: var(--giallo);
     box-shadow: -8px 8px 0 var(--inchiostro);
   }
   .bottone-pericolo:hover:not(:disabled) { background-color: var(--rosso); color: var(--bianco); }
@@ -45,29 +75,6 @@
 
   .galleria-miniatura:hover { box-shadow: -6px 6px 0 var(--inchiostro); }
 }
-
-/* ---------- retino di stampa sulle foto ----------
-   Due griglie di puntini sfalsate (retino a 45°) sopra la foto, in modalità
-   multiply: i puntini si vedono sulle zone chiare e spariscono su quelle scure,
-   come nella stampa tipografica delle figurine. Il file della foto non cambia. */
-.fig-cornice::after,
-.galleria-miniatura::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: 1;
-  background-image:
-    radial-gradient(circle, rgba(22, 22, 22, 0.15) 0.7px, transparent 1.2px),
-    radial-gradient(circle, rgba(22, 22, 22, 0.15) 0.7px, transparent 1.2px);
-  background-size: 4px 4px, 4px 4px;
-  background-position: 0 0, 2px 2px;
-  mix-blend-mode: multiply;
-}
-.fig-cornice::after { inset: 0; }
-/* il retino resta dentro la foto: non copre logo, stemma ed etichetta */
-.fig-cornice { isolation: isolate; z-index: 0; }
-/* nella miniatura il retino copre solo la foto, non la didascalia */
-.galleria-miniatura::after { top: 0; left: 0; right: 0; aspect-ratio: 4 / 5; }
 
 /* ---------- figurine che si attaccano all'album (solo al primo caricamento) ----------
    La figurina arriva sollevata e leggermente storta (ombra lunga),
@@ -101,3 +108,12 @@
   .figurina.da-attaccare { opacity: 1; }
   * { transition: none !important; }
 }
+
+/* ---------- immagini stampate sulla carta ----------
+   In multiply il bianco delle foto e dei loghi diventa il colore della carta,
+   come se fossero stampati sulla pagina (niente rettangoli bianchi). */
+.fig-foto,
+.fig-logo img,
+.fig-stemma img { mix-blend-mode: multiply; }
+.fig-logo,
+.fig-stemma { isolation: isolate; }

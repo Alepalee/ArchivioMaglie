@@ -58,7 +58,7 @@
       const salvaSp = st.sponsor;
       st.squadre = [squadra, ...salvaSq.filter((s) => s.nome.toLowerCase() !== (squadra.nome || '').toLowerCase())].filter((s) => s.nome);
       st.sponsor = [sponsor, ...salvaSp.filter((s) => s.nome.toLowerCase() !== (sponsor.nome || '').toLowerCase())].filter((s) => s.nome);
-      anteprima.replaceChildren(figurina({ ...m, squadra: m.squadra || 'Squadra', tipo: m.tipo || 'Tipo', stagione: m.stagione || 'Stagione' }, { tag: 'div', conPrezzo: false }));
+      anteprima.replaceChildren(figurina({ ...m, squadra: m.squadra || 'Squadra', tipo: m.tipo || 'Tipo', stagione: m.stagione || 'Stagione' }, { tag: 'div' }));
       st.squadre = salvaSq;
       st.sponsor = salvaSp;
       aggiornaControlliImmagine();
@@ -153,7 +153,6 @@
 
     const adatta = h('select', { class: 'campo-input', onchange: (e) => { m.img_adatta = e.target.value; cambia(); } },
       h('option', { value: 'contain' }, 'Intera (contieni)'), h('option', { value: 'cover' }, 'Riempi la cornice'));
-    const mostraPrezzo = h('input', { type: 'checkbox', onchange: (e) => { m.mostra_prezzo = e.target.checked ? 1 : 0; cambia(); } });
     const ripristina = h('button', { class: 'bottone', type: 'button',
       onclick: () => { Object.assign(m, { ...VISIVE_PREDEFINITE, mostra_prezzo: m.mostra_prezzo }); cambia(); } }, 'Ripristina');
 
@@ -162,7 +161,6 @@
       bottoneRimuovi.hidden = !m.immagine;
       controlliVisivi.classList.toggle('disattivo', !m.immagine);
       adatta.value = m.img_adatta;
-      mostraPrezzo.checked = Boolean(m.mostra_prezzo);
       sincronizzaSlider();
     }
 
@@ -413,7 +411,6 @@
             h('legend', {}, 'Impostazioni della figurina'),
             controlliVisivi,
             h('label', { class: 'campo' }, h('span', { class: 'campo-etichetta' }, 'Adattamento'), adatta),
-            h('label', { class: 'editor-spunta' }, mostraPrezzo, h('span', {}, 'Mostra il prezzo sulla figurina')),
             h('div', { class: 'editor-azioni-mini' }, ripristina)),
           h('fieldset', { class: 'editor-gruppo' },
             h('legend', {}, 'Fotografie aggiuntive'),

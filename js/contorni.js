@@ -15,7 +15,7 @@
 (function (AP) {
   'use strict';
 
-  const SELETTORE = '.titolo, .nav-voce span, .fig-prezzo, .tessera-valore, .scritta-populista';
+  const SELETTORE = '.titolo, .nav-voce span, .tessera-valore, .scritta-populista';
   const NS = 'http://www.w3.org/2000/svg';
   const INCHIOSTRO = '#161616';
   const PASSO = 0.25; // i filtri sono condivisi tra testi di misura simile

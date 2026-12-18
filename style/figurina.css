@@ -14,7 +14,9 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  aspect-ratio: 340 / 452;
+  /* altezza calcolata perché l'area della foto sia esattamente 4:5:
+     bordi 2×2.3 + padding 5.6 + pannello (82.2×5/4 + 2×1) + nome 15.5 = 130.45cqw */
+  aspect-ratio: 100 / 130.45;
   margin: 0;
   padding: 5.6cqw 5.6cqw 0;
   border: max(4px, 2.3cqw) solid var(--inchiostro);
@@ -30,7 +32,7 @@ div.figurina { cursor: default; }
 
 /* Hover: solo lo sfondo passa al giallo, nessun altro effetto */
 /* (hover in effetti.css, solo su dispositivi con cursore) */
-button.figurina:focus-visible { background-color: var(--giallo); }
+button.figurina:focus-visible { background: var(--giallo); }
 button.figurina:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 4px; }
 
 /* pannello con la foto */
@@ -138,22 +140,6 @@ button.figurina:focus-visible { outline: 3px solid var(--inchiostro); outline-of
   line-height: 1.1;
   text-transform: uppercase;
   overflow: hidden;
-}
-
-/* prezzo: cartellino Populista sull'angolo */
-.fig-prezzo {
-  position: absolute;
-  top: -1cqw;
-  right: -5.5cqw;
-  transform: translateY(-50%) rotate(-3deg);
-  font-family: var(--font-storto);
-  font-size: 13.5cqw;
-  line-height: 1;
-  color: var(--giallo);
-  --contorno: 0.085em;
-  --ombra-testo: 0.1em;
-  pointer-events: none;
-  white-space: nowrap;
 }
 
 /* ---------- figurina mancante ---------- */

@@ -12,7 +12,7 @@
   ];
 
   // Lo stato dei filtri resta valido passando da una pagina all'altra.
-  const filtri = { testo: '', aperti: false };
+  const filtri = { testo: '', aperti: false, ordine: 'acquisto' };
 
   function normalizza(s) {
     return (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -33,9 +33,37 @@
       .map((x) => x.m);
   }
 
+  // Ordinamenti disponibili. Tutti partono dall'ordine per acquisto, così a parità
+  // (stessa squadra, stesso sponsor…) le maglie restano dalla più recente.
+  const testoIt = (a, b) => (a || '').localeCompare(b || '', 'it');
+  const vuotiInFondo = (a, b, confronta) => (!a && !b ? 0 : !a ? 1 : !b ? -1 : confronta(a, b));
+  const ORDINI = [
+    { key: 'aggiunta', label: 'Data di aggiunta',
+      // più recenti prima; a parità di data resta la posizione nell'album
+      confronta: (a, b) => vuotiInFondo(a.creato, b.creato, (x, y) => (x === y ? 0 : x < y ? 1 : -1)) },
+    { key: 'stagione', label: 'Stagione',
+      confronta: (a, b) => vuotiInFondo(a.stagione, b.stagione, (x, y) => y.localeCompare(x)) },
+    { key: 'squadra', label: 'Squadra', confronta: (a, b) => vuotiInFondo(a.squadra, b.squadra, testoIt) },
+    { key: 'sponsor', label: 'Sponsor tecnico',
+      confronta: (a, b) => vuotiInFondo(a.sponsor_tecnico, b.sponsor_tecnico, testoIt) },
+    { key: 'acquisto', label: 'Data di acquisto', confronta: null },
+  ];
+
+  function ordina(maglie) {
+    const base = ordinaPerAcquisto(maglie);
+    const o = ORDINI.find((x) => x.key === filtri.ordine);
+    if (o === undefined || !o.confronta) return base;
+    if (o.key === 'aggiunta') {
+      // qui la parità va risolta con la posizione nell'album, non con l'acquisto
+      return maglie.map((m, i) => ({ m, i }))
+        .sort((a, b) => o.confronta(a.m, b.m) || a.i - b.i).map((x) => x.m);
+    }
+    return base.slice().sort(o.confronta); // sort è stabile: a parità resta l'ordine per acquisto
+  }
+
   function filtraMaglie(maglie) {
     const q = normalizza(filtri.testo).trim();
-    return ordinaPerAcquisto(maglie).filter((m) => {
+    return ordina(maglie).filter((m) => {
       for (const f of FILTRI) if (filtri[f.key] && m[f.key] !== filtri[f.key]) return false;
       if (!q) return true;
       const testo = normalizza([m.squadra, m.tipo, m.stagione, m.sponsor_tecnico, m.campionato,
@@ -78,8 +106,15 @@
     }, 'Azzera');
     pannelloFiltri.hidden = !filtri.aperti;
 
+    const ordinamento = h('label', { class: 'barra-ordina' },
+      h('span', { class: 'barra-ordina-etichetta' }, 'Ordina'),
+      h('select', {
+        class: 'barra-ordina-scelta', 'aria-label': 'Ordina le maglie per',
+        onchange: (e) => { filtri.ordine = e.target.value; disegnaAlbum(); },
+      }, ORDINI.map((o) => h('option', { value: o.key, selected: filtri.ordine === o.key }, o.label))));
+
     const barra = h('div', { class: 'barra-album' },
-      h('label', { class: 'barra-cerca' }, cerca), bottoneFiltri, azzera, contatore);
+      h('label', { class: 'barra-cerca' }, cerca), bottoneFiltri, azzera, contatore, ordinamento);
 
     radice.replaceChildren(h('section', { class: 'pagina-collezione', 'aria-label': 'Collezione' }, barra, pannelloFiltri, griglia));
 
@@ -108,7 +143,6 @@
       const elementi = visibili.map((m, i) => h('div', { class: 'slot', role: 'listitem' },
         figurina(m, {
           modifica: admin,
-          conPrezzo: false,
           onclick: () => (admin ? apriEditor(m) : apriDettaglio(visibili, i)),
         })));
 

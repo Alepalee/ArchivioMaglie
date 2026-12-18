@@ -11,7 +11,7 @@
     { key: 'sponsor_tecnico', label: 'Sponsor tecnico', tipo: 'testo', suggerimenti: 'sponsor' },
     { key: 'versione', label: 'Versione', tipo: 'selezione', opzioni: 'versioni' },
     { key: 'condizione', label: 'Condizione', tipo: 'selezione', opzioni: 'condizioni' },
-    { key: 'costo', label: 'Costo', tipo: 'euro' },
+    { key: 'costo', label: 'Costo di acquisto', tipo: 'euro' },
     { key: 'metodo_acquisto', label: 'Metodo di acquisto', tipo: 'testo', suggerimenti: 'metodi' },
     { key: 'campionato', label: 'Campionato', tipo: 'testo', suggerimenti: 'campionati' },
     { key: 'data_acquisto', label: 'Data di acquisto', tipo: 'data' },
@@ -21,8 +21,8 @@
   const OPZIONI = {
     tipi: ['Home', 'Away', 'Third', 'Fourth', 'Portiere', 'Speciale', 'Pre-match', 'Training'],
     versioni: ['Authentic', 'Replica'],
-    condizioni: ['Nuova con etichetta', 'Nuova', 'Ottima', 'Buona', 'Discreta', 'Usurata'],
-    metodi: ['Negozio ufficiale', 'Store online', 'Vinted', 'eBay', 'Mercatino', 'Regalo', 'Scambio'],
+    condizioni: ['Nuova con etichetta', 'Nuova', 'Usata', 'Ottima', 'Buona', 'Discreta', 'Usurata'],
+    metodi: ['Negozio ufficiale', 'Store online', 'Store fisico', 'Vinted', 'eBay', 'Mercatino', 'Regalo', 'Scambio'],
     didascalie: ['Retro', 'Stemma', 'Sponsor', 'Etichetta interna', 'Colletto', 'Maniche', 'Dettaglio'],
     campionati: ['Serie A', 'Serie B', 'Serie C', 'Serie D', 'Premier League', 'LaLiga', 'Bundesliga', 'Ligue 1', 'Squadre FIFA'],
   };
